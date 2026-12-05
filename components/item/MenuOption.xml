@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="MenuOption" extends="Group">
+    <script type="text/brightscript" uri="pkg:/components/item/MenuOption.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helper.brs" />
+
+    <children>
+        <LayoutGroup
+            layoutDirection="vert"
+            itemSpacings="[0]">
+            <ScrollingLabel
+                id="optionTitle"
+                maxWidth="300"
+                height="200"
+                color="#ffffff"
+                horizAlign="center"
+                vertAlign="center"
+                text="" />
+            <Rectangle
+                color="0xFFFFFF10"
+                height="2"
+                width="300"
+            />
+        </LayoutGroup>
+    </children>
+
+    <interface>
+        <field id="itemContent" type="node" onChange="onItemContentChanged" />
+        <field id="itemHasFocus" type="boolean" onChange="onItemHasFocusChanged" />
+    </interface>
+</component>

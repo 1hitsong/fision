@@ -1,12 +1,10 @@
 sub init()
-    m.top.setFocus(true)
-
     m.serverURLOption = m.top.findNode("serverURLOption")
     m.serverUsernameOption = m.top.findNode("serverUsernameOption")
     m.serverPasswordOption = m.top.findNode("serverPasswordOption")
     m.buttons = [m.serverURLOption, m.serverUsernameOption, m.serverPasswordOption]
+
     m.activeOption = 0
-    m.activeBackground = m.top.findNode("activeBackground")
 
     m.GetLoginTokenTask = CreateObject("roSGNode", "GetLoginToken")
     AddMessageHandler("loginTokenChange", "loginTokenChangeHandler")
@@ -21,8 +19,22 @@ sub init()
 
     m.optionValue = m.top.findNode("optionValue")
 
+    m.optionMenu = m.top.findNode("optionMenu")
+    m.optionMenu.observeField("itemSelected", "onItemSelected")
+    m.optionMenu.observeField("itemFocused", "onItemFocused")
+    m.optionMenu.setFocus(true)
+end sub
+
+sub onItemFocused()
+    m.activeOption = m.optionMenu.itemFocused
     updateHeader()
     updateLabel()
+end sub
+
+sub onItemSelected()
+    selected = m.optionMenu.content.getChild(m.optionMenu.itemSelected)
+    if not isValid(selected) then return
+    ShowKeyboard("Enter " + selected.TITLE, getActiveOptionValue())
 end sub
 
 sub loginTokenChangeHandler(loginData, _)
@@ -81,7 +93,7 @@ sub saveValue(newValue as string)
 end sub
 
 sub updateHeader()
-    m.header.text = m.buttons[m.activeOption].text
+    m.header.text = m.buttons[m.activeOption].TITLE
 end sub
 
 function getActiveOptionValue() as string
@@ -99,54 +111,6 @@ end function
 sub updateLabel()
     m.optionValue.text = getActiveOptionValue()
 end sub
-
-sub removeHighlight()
-    m.buttons[m.activeOption].color = "#ffffff"
-end sub
-
-sub addHighlight()
-    m.buttons[m.activeOption].color = "#8ae0fc"
-    m.activeBackground.translation = [0, 202 * m.activeOption]
-end sub
-
-function onKeyEvent(key as string, press as boolean) as boolean
-    if not press then return false
-
-    if isStringEqual(key, "OK")
-        ShowKeyboard("Enter Value", getActiveOptionValue())
-        return true
-    end if
-
-    if isStringEqual(key, "DOWN")
-        if m.activeOption = m.buttons.count() - 1
-            return false
-        end if
-
-        removeHighlight()
-        m.activeOption++
-        addHighlight()
-        updateHeader()
-        updateLabel()
-
-        return true
-    end if
-
-    if isStringEqual(key, "UP")
-        if m.activeOption = 0
-            return false
-        end if
-
-        removeHighlight()
-        m.activeOption--
-        addHighlight()
-        updateHeader()
-        updateLabel()
-
-        return true
-    end if
-
-    return false
-end function
 
 sub onDialogButton()
     d = m.dialog
