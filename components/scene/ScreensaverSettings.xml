@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="ScreensaverSettingsScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/scene/ScreensaverSettings.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helper.brs" />
+    <children>
+        <!-- Screen background -->
+        <Rectangle
+            translation="[0, 0]"
+            color="#090909"
+            height="1080"
+            width="1920"
+        />
+        <!-- Left nav background -->
+        <Rectangle
+            translation="[0, 0]"
+            color="#020202"
+            height="1080"
+            width="300"
+        />
+        <!-- Active option background -->
+        <Rectangle
+            id="activeBackground"
+            color="#202020"
+            translation="[0, 0]"
+            height="200"
+            width="300"
+        />
+        <LayoutGroup
+            layoutDirection="vert"
+            itemSpacings="[0]">
+            <ScrollingLabel
+                id="serverURLOption"
+                maxWidth="300"
+                height="200"
+                color="#8ae0fc"
+                horizAlign="center"
+                vertAlign="center"
+                text="Server URL" />
+            <Rectangle
+                color="0xFFFFFF10"
+                height="2"
+                width="300"
+            />
+            <ScrollingLabel
+                id="serverUsernameOption"
+                maxWidth="300"
+                height="200"
+                horizAlign="center"
+                vertAlign="center"
+                text="Username" />
+            <Rectangle
+                color="0xFFFFFF10"
+                height="2"
+                width="300"
+            />
+            <ScrollingLabel
+                id="serverPasswordOption"
+                maxWidth="300"
+                height="200"
+                horizAlign="center"
+                vertAlign="center"
+                text="Password" />
+            <Rectangle
+                color="0xFFFFFF10"
+                height="2"
+                width="300"
+            />
+        </LayoutGroup>
+        <LayoutGroup
+            layoutDirection="vert"
+            translation="[400, 80]"
+            itemSpacings="[50]">
+            <Label
+                id="header"
+                width="800" />
+            <LayoutGroup
+                layoutDirection="vert"
+                itemSpacings="[10]">
+                <ScrollingLabel
+                    id="optionValue"
+                    maxWidth="800" />
+                <Rectangle
+                    color="0xFFFFFF10"
+                    height="2"
+                    width="800"
+                />
+            </LayoutGroup>
+            <Label
+                id="note"
+                font="font:TinySystemFont"
+                width="800"
+                text="Press OK to change" />
+        </LayoutGroup>
+    </children>
+</component>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="PhotoFade" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/scene/PhotoFade.brs" />
+    <script type="text/brightscript" uri="pkg:/source/helper.brs" />
+
+    <children>
+        <Rectangle
+            translation="[0, 0]"
+            color="#090909"
+            height="1080"
+            width="1920"
+        />
+
+        <Poster
+            id="photoImage"
+            loadHeight="1080"
+            loadWidth="1920"
+            loadDisplayMode="limitSize"
+        />
+
+        <Rectangle
+            id="fadeOverlay"
+            color="#090909"
+            height="1080"
+            width="1920"
+            opacity="1"
+        />
+
+        <Timer
+            id="screenTimer"
+            repeat="true" />
+
+        <Animation
+            id="fadeAnimation"
+            repeat="false"
+            easeFunction="inQuad"
+            duration="8.0">
+            <FloatFieldInterpolator
+                id="FadeInterpolator"
+                key="[0.0, 0.1, 0.80, 1.0]"
+                KeyValue="[1.0, 0.0, 0.0, 1.0]"
+                fieldToInterp="fadeOverlay.opacity"
+            />
+        </Animation>
+    </children>
+</component>
